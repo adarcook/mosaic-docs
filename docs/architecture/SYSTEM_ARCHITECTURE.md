@@ -1,6 +1,22 @@
 # System Architecture
 
-## 1. Purpose
+## Active product direction — Personal Second Brain (2026-12-10)
+
+The phone owns personal memory; the replaceable LLM reasons; voice is an interface. This decision supersedes the voice-first release priority below, which is retained as historical context. Existing repositories, contracts and working voice/domain components remain intact.
+
+P0: opt-in local adaptive trigger → bounded local Hebrew transcription → Memory Gate (DISCARD, TEMPORARY, STORE, UPDATE) → local memory in the existing Room database (proposed, subject to code audit) → review/correction/deletion and feedback. Use dynamic weights before model retraining. Distinguish acoustic phrase detection from ranking recognized phrases; do not assume arbitrary Hebrew keywords are supported. Reuse existing Whisper/Tensor G5 and audio services; evaluate existing streaming ASR before choosing a detector. No new dependencies or architecture changes without approval.
+
+Privacy: explicit consent including other participants, visible listening state and immediate stop; no persistent continuous audio, no cloud transfer in P0, bounded temporary buffers and expiry, source/time/context provenance, distinguish facts, opinions and inferences. Evaluate exclusion rules, encryption and backup; do not claim they are implemented. Raw, episodic, semantic and working memory are logical categories, not separate databases. Preserve existing records and migrations.
+
+P1: semantic retrieval, linking, deduplication/update refinement, permission-scoped external LLM gateway and adaptive improvements. P2: voice/TTS quality, voice cloning and latency. Legacy Core/Firebase and domain milestones remain deferred, not deleted or marked complete.
+
+P0 sequence: audit current Android main and open audio PRs (#57, #58, #41, #54); establish consent/stop and bounded capture; reuse local ASR; implement a small deterministic gate and tests; persist/review using existing Room; add bounded feedback weights. No automatic merge. Verify exact PR-head CI (unit tests and assembleDebug) before device handoff. Physical Pixel acceptance remains mandatory.
+
+Proposed acceptance targets (not measurements): trigger recall ≥90%, precision ≥85%, false activations ≤2/hour; eight hours screen-off with ≤5 percentage points additional battery drain versus matched baseline; Hebrew WER ≤15%; memory precision ≥90%, recall ≥80% against labeled examples; restart persistence, deletion and stop verified; zero cloud transfer and zero continuous persistent recordings. Record sample sizes, conditions and failures. Targets may need revision after baseline measurement.
+
+Current status: specification only; no P0 implementation or device acceptance claimed. Historical numbered stages retain their existing status. Next: inspect existing audio pipeline and CI before implementation.
+
+## 1. Historical architecture and purpose
 
 Mosaic is a local-first personal intelligence platform. **The active product is now an on-device Hebrew voice agent that performs useful tasks through permission-scoped Android tools**, starting with reading the last accessible WhatsApp notification aloud. Earlier nutrition and photo UX efforts are parked, not destroyed. See [the voice-first product decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
 
