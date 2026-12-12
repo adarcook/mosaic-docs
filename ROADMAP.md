@@ -26,7 +26,7 @@ Current status: specification only; no P0 implementation or device acceptance cl
 
 ## Historical product direction
 
-**Active direction:** voice-first, tool-first Mosaic on Android (2026-10-17), with **Voice v0.1 hands-free personal beta** prioritized on 2026-10-30. The earlier nutrition-first roadmap remains historical implementation context, not the current feature order. See [Voice-first product decision](docs/architecture/VOICE_FIRST_PRODUCT_DIRECTION.md) and [Voice v0.1 release gate](docs/releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md).
+**Historical direction:** voice-first, tool-first Mosaic on Android (2026-10-17), with **Voice v0.1 hands-free personal beta** prioritized on 2026-10-30. The earlier nutrition-first roadmap remains historical implementation context, not the current feature order. See [Voice-first product decision](docs/architecture/VOICE_FIRST_PRODUCT_DIRECTION.md) and [Voice v0.1 release gate](docs/releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md).
 
 ```text
 Explicit opt-in screen-off wake (release validation pending)
@@ -595,9 +595,9 @@ Every new domain must define ownership, contracts, cloud exposure, permissions, 
 
 ---
 
-## Immediate implementation sequence
+## Historical implementation sequence — Voice agent (deferred)
 
-The **active sequence** is a voice-agent product slice, not a renumbering or completion of the original infrastructure stages:
+The former sequence was a voice-agent product slice, not a renumbering or completion of the original infrastructure stages:
 
 1. Verify the current on-device spoken-turn candidate on Pixel in repeated safe real-world requests (ASR accuracy, final word, latency, TTS, memory and cleanup).
 2. Introduce a minimal typed, permission-scoped, read-only Android notification tool.
@@ -607,7 +607,7 @@ The **active sequence** is a voice-agent product slice, not a renumbering or com
 
 **Deferred, not abandoned:** Stage 1 Windows Core verification, nutrition and photos UI, Firebase event path, meal projections, periodic Core analysis, Inbox/FCM and broader domain capabilities. Their status gates remain unchanged until actual verified implementation is merged to `main`.
 
-## First useful product milestone
+## Historical first useful product milestone — Voice agent (deferred)
 
 A user on the Pixel can explicitly start a session, ask in Hebrew to read the latest WhatsApp message, have the local agent invoke an authorized Android notification tool, and hear a spoken result — or a truthful no-access / no-message response — **without the home computer or cloud**. No reply/send/delete action is authorized by this milestone.
 
