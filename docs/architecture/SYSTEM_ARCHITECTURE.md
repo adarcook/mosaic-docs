@@ -1,24 +1,33 @@
 # System Architecture
 
-## Active product direction — Personal Second Brain (2026-12-10)
+## Proposed Personal Second Brain boundary (2026-12-19)
 
-The phone owns personal memory; the replaceable LLM reasons; voice is an interface. This decision supersedes the voice-first release priority below, which is retained as historical context. Existing repositories, contracts and working voice/domain components remain intact.
+This proposed decision (Docs PR #9) supersedes the release *priority* of the historical voice-first and nutrition/Firebase descriptions below once approved. Preserve their implementations, contracts, evidence and security constraints. The [roadmap](../../ROADMAP.md#p0--incremental-personal-prototype) owns ordering and acceptance; the [first slice](PHASE_1.md#proposed-p0-first-slice--proof-of-intelligence) owns evaluation.
 
-P0: opt-in local adaptive trigger → bounded local Hebrew transcription → Memory Gate (DISCARD, TEMPORARY, STORE, UPDATE) → local memory in the existing Room database (proposed, subject to code audit) → review/correction/deletion and feedback. Use dynamic weights before model retraining. Distinguish acoustic phrase detection from ranking recognized phrases; do not assume arbitrary Hebrew keywords are supported. Reuse existing Whisper/Tensor G5 and audio services; evaluate existing streaming ASR before choosing a detector. No new dependencies or architecture changes without approval.
+```text
+Visible, opt-in Android capture (consented setting only)
+  → VAD / owner speaker verification / bounded triggers
+  → short, encrypted temporary segment queue
+  → deferred local Hebrew ASR
+  → Memory Gate and local review
+  → Room: canonical accepted memory, revisions and feedback
+  → approved minimal local reasoning input (optional Windows Core)
+  → evidence-linked candidate insight
+  → local Hebrew TTS / cached audio
+  → private, user-initiated playback and spoken correction/feedback
+```
 
-Privacy: explicit consent including other participants, visible listening state and immediate stop; no persistent continuous audio, no cloud transfer in P0, bounded temporary buffers and expiry, source/time/context provenance, distinguish facts, opinions and inferences. Evaluate exclusion rules, encryption and backup; do not claim they are implemented. Raw, episodic, semantic and working memory are logical categories, not separate databases. Preserve existing records and migrations.
+- No permanent ambient recording. Keep idle audio transient and bounded in RAM; only authorized relevant segments may enter the encrypted temporary queue. Stop immediately on consent withdrawal, recording restrictions, unsafe context or owner Stop. Speaker verification is not other participants' consent, authentication, or an action authorization. Support capture exclusions and explicit controls before real use. Capture/ASR/analysis are separate so the large models need not be continuously loaded.
+- For this proposed personal-memory domain, Room on the phone owns canonical accepted records; Core is a replaceable asynchronous reasoning worker with user-scoped, revocable derived data and evidence, not a competing editable memory store. Corrections create revisions, explicit erasure removes affected content/caches/derived results (including audio and indexes); deleted content cannot reappear on retry. Historical domain sync ownership remains as documented until separately changed. No Firebase, external model or raw audio sync in P0 by default. Local phone-to-Core transfer, encryption, retention, deletion propagation and backup require an approved concrete design before integration. Core offline never blocks capture or review of already stored results.
+- Suggested logical entities: Source (consent, capture time, provenance), Event/Observation (reported or observed content, source span, stable ID), Connection (typed candidate link, supporting/counter evidence), Insight (claim, uncertainty, supporting IDs, optional practical next step, model/prompt version), Feedback (target ID/revision and explicit user correction). These are not approved wire schemas or separate databases. Distinguish user reports from facts and model hypotheses. Memory Gate stores only eligible candidates, excludes restricted/irrelevant input, expires TEMPORARY, and UPDATE creates a new reviewable revision. The LLM never authorizes capture or silently writes trusted facts.
+- A useful insight links multiple independent events, considers contradictory examples and coverage gaps and avoids diagnosis, certainty about emotion/intent, or causal claims not supported by evidence. No forced takeaway. Feedback is explicit; adjust bounded ranking/trigger weights before considering model training.
+- Spoken Hebrew is mandatory in P0; generated advice and explanations must be short, clear and complete, and allow spoken feedback. Do not auto-play sensitive content on speakers or a locked device. Pre-render available insights asynchronously, cache by content/recipe revision, invalidate on correction/deletion. Evaluate the existing Core BlueTTS adapter before adopting the game’s tested pronunciation/quality patterns. No game asset service dependency, new repo or parallel environment.
 
-P1: semantic retrieval, linking, deduplication/update refinement, permission-scoped external LLM gateway and adaptive improvements. P2: voice/TTS quality, voice cloning and latency. Legacy Core/Firebase and domain milestones remain deferred, not deleted or marked complete.
-
-P0 sequence: audit current Android main and open audio PRs (#57, #58, #41, #54); establish consent/stop and bounded capture; reuse local ASR; implement a small deterministic gate and tests; persist/review using existing Room; add bounded feedback weights. No automatic merge. Verify exact PR-head CI (unit tests and assembleDebug) before device handoff. Physical Pixel acceptance remains mandatory.
-
-Proposed acceptance targets (not measurements): trigger recall ≥90%, precision ≥85%, false activations ≤2/hour; eight hours screen-off with ≤5 percentage points additional battery drain versus matched baseline; Hebrew WER ≤15%; memory precision ≥90%, recall ≥80% against labeled examples; restart persistence, deletion and stop verified; zero cloud transfer and zero continuous persistent recordings. Record sample sizes, conditions and failures. Targets may need revision after baseline measurement.
-
-Current status: specification only; no P0 implementation or device acceptance claimed. Historical numbered stages retain their existing status. Next: inspect existing audio pipeline and CI before implementation.
+Only the architecture proposal is updated here. Runtime components, model/backend selection, schema, thresholds, and concrete local transport remain subject to review and measured acceptance.
 
 ## 1. Historical architecture and purpose
 
-Mosaic is a local-first personal intelligence platform. **The active product is now an on-device Hebrew voice agent that performs useful tasks through permission-scoped Android tools**, starting with reading the last accessible WhatsApp notification aloud. Earlier nutrition and photo UX efforts are parked, not destroyed. See [the voice-first product decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
+Mosaic is a local-first personal intelligence platform. **The previous product focus was an on-device Hebrew voice agent that performs useful tasks through permission-scoped Android tools**, starting with reading the last accessible WhatsApp notification aloud. Earlier nutrition and photo UX efforts are parked, not destroyed. See [the voice-first product decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
 
 It is not a single large application and it is not a foundation model trained from scratch. It is a system built around:
 
@@ -424,7 +433,7 @@ Core starts or reaches a scheduled analysis window
 → the user opens the full Insight from the inbox
 ```
 
-## 7. Example first useful outcome — active product
+## 7. Historical voice-first example
 
 A user opens the Mosaic voice experience and asks in Hebrew to read the last WhatsApp message. The local agent dispatches a permission-checked read-only notification lookup, then reads its result through BlueTTS. If notification access is unavailable or the latest message content cannot be found, Mosaic says so instead of inventing a message.
 

@@ -1,8 +1,10 @@
 # Passive Intelligence and Notifications
 
+> **Personal Second Brain proposal (2026-12-19):** [P0](../../ROADMAP.md#p0--incremental-personal-prototype) prioritizes evidence-backed connections and spoken Hebrew feedback. Analysis runs asynchronously on available approved local inputs; insights are candidates until reviewed, with supporting/counter evidence and uncertainty, not diagnostic judgments. Durable text/evidence and locally prepared audio can be replayed independently of Core availability; use private, user-initiated playback and spoken feedback. The FCM/Firestore delivery and voice-first descriptions below are retained historical designs, not prerequisites for P0. No sensitive notification or automatic public playback.
+
 ## Status
 
-Accepted as the architectural interaction model for **deferred Mosaic Core**. The **current user-facing priority** is the on-device Android voice agent and its tools. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
+Accepted as the architectural interaction model for **deferred Mosaic Core**. The **former user-facing priority** was the on-device Android voice agent and its tools. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
 
 Mosaic Core is not assumed to be continuously reachable from the phone. The home computer may be offline, asleep or disconnected, so the system must remain useful without treating Core as an always-available conversational server.
 
@@ -31,7 +33,7 @@ Android owns the immediate operational experience. Core periodically analyzes sy
 
 This separation is intentional: model-assisted meal capture may use a local model on the phone, while deeper weekly pattern analysis remains a Core responsibility.
 
-## Immediate Android capabilities — current focus
+## Immediate Android capabilities — prior voice-first focus
 
 Mosaic should run useful actions from natural Hebrew requests through **real, explicit Android tools**, not require a separate nutrition or photos app workflow first. The first tool reads the latest *accessible* WhatsApp notification with user-granted Notification Listener access; it does not scrape WhatsApp's database or guarantee full message history. It must return structured results and distinguish permission denied, unavailable and empty cases. The answer is spoken locally.
 

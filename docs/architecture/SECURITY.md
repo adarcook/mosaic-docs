@@ -1,5 +1,7 @@
 # Security and Permissions
 
+> **Personal Second Brain proposal (2026-12-19):** P0.1 uses synthetic text only. Future capture is default off, visible, explicitly authorized and limited to settings where participants consent; speaker matching is not consent or authentication. Exclude work/confidential and sensitive settings unless specifically authorized. Stop or revoke immediately; idle audio remains transient, retained segments are bounded and encrypted with expiry, and voice templates stay local, revocable and deletable. No sensitive material in Git, model logs, cloud services or external reasoning by default. Any permitted local export requires authenticated/encrypted transfer, minimal scope and deletion propagation; unknown/denied permissions fail closed. Delete source content, indexes, generated insight/audio and copies on erasure; corrections revise and invalidate derived data. Validate these controls before real capture. Prior voice service and permission restrictions below continue to apply.
+
 ## Trust boundaries
 
 Mosaic treats the home node, Android clients, on-device model runtimes, VPS workers, cloud model providers and external connectors as explicit trust zones.

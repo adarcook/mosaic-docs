@@ -1,8 +1,28 @@
 # Phase 1 Plan
 
-## Active first useful product slice — Voice v0.1 (updated 2026-10-30)
+## Proposed P0 first slice — Proof of Intelligence
 
-**Superseding product focus:** [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md) and [hands-free release acceptance](../releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md). The nutrition plan retained below is historical and paused, not completed.
+**Status:** draft, no implementation or result claimed. P0.0 approval/merge of the product decision is the first gate; [ROADMAP](../../ROADMAP.md#p0--incremental-personal-prototype) defines the order. Test the product's differentiator before solving all-day capture.
+
+### P0.1 — smallest useful test in Core
+
+1. Use 20–30 entirely synthetic Hebrew time-stamped event snippets, invented explicitly for testing (ideas, decisions, follow-ups, repeated overload and contrasting positive outcomes). No user/family/work data, recordings or secrets in Git. Split development examples and held-out evaluation; label reference facts, expected links and distractors separately from the model input.
+2. Use the existing Python Core package and tests, initially text in/text out. No new database, pipeline/orchestrator, service, dependency or model training. Start with a transparent baseline: sorted events and deterministic grouping by shared tags. Compare this against a candidate reasoner receiving only dated source IDs/text, not expected answers. Require a real approved model run to evaluate intelligence; a stub validates plumbing only. If no local model is accessible, do not fabricate a result or send personal data to a cloud model.
+3. Return candidate events, connections and at most three concise Hebrew insights. Each must distinguish report, observation and inference; cite exact source IDs and text spans, include time coverage and contradictory evidence if present, and abstain with insufficient evidence. Verify IDs/spans in code, not by trusting model output. Re-running identical input must not duplicate effects; a correction invalidates dependent output. Use deterministic code for counts.
+4. Evaluate held-out cases for valid citations (100% required), unrelated events, duplicates, conflicting evidence, a single unsupported event, positive/non-emotional examples and no-insight cases. Show inputs, outputs and evaluation results plus failures. Separately compare against the baseline and have the owner grade groundedness, novelty and usefulness. At least one non-obvious supported connection that the baseline misses and the owner finds useful is required to pass this slice; report sample size and do not claim broad efficacy from a small sample.
+
+### P0.2 and P0.3 — spoken delivery and correction, required for MVP
+
+- Core [draft #2](https://github.com/adarcook/mosaic-core/pull/2) has a local BlueTTS 2.5/RenikudPlus CPU renderer in `src/mosaic_core/voice.py`, including chunking, validity checks, replay and a preview that bypasses Codex/mic/Whisper. Its ordinary conversation/lecture sends transcript and context to Codex and is **not** a safe local-memory processor. This PR is unmerged; review only the needed renderer and pin model/style/recipe before reuse. Do not merge or introduce another voice path without approval.
+- Guy's game already uses the existing Mosaic environment, model snapshot and Renikud cache ([voice guide](https://github.com/adarcook/guy-roblox/blob/main/docs/VOICE.md), [local adapter](https://github.com/adarcook/guy-roblox/blob/main/scripts/bluetts.py), [voice tests](https://github.com/adarcook/guy-roblox/blob/main/tests/test_voice.py)). Reuse lessons: UTF-8, pinned recipe and model revision, local-only loading after provisioning, pronunciation/stress checks, PCM/duration/truncation/signal checks, content/recipe-hash caching, and explicit listening approval. Do not copy Roblox upload/credential/asset infrastructure, game-specific slow rate or fixed phonemes into dynamic speech; keep projects independent and enhance the existing Core renderer instead of copying it.
+- Synthesize only an accepted-to-play candidate insight in Hebrew, preserving the full final sentence; validate audio format, clipping/silence, duration and chunk completeness, then verify aloud on the real target device with the owner. Audio may be prepared beforehand; playback must work for already available local audio without Core being online. Failed TTS must be truthful and retryable, not silently replaced with a cloud voice.
+- Spoken feedback: use the existing local Hebrew ASR path when approved, parse explicit agreement, rejection, correction or request for evidence. Unknown/ambiguous feedback is not confirmation. Test invalidation of rejected/revised insight and its cached audio. No diagnosis or unsolicited sensitive playback. Do not require text-only use to count the prototype as accepted.
+
+**Handoff:** no Pixel or Windows action needed for this documentation slice. Synthetic evaluation may proceed independently of the pending historical Windows/Android physical acceptance after scope approval. Owner review needed for usefulness and natural spoken Hebrew, then physical Windows/Pixel/audio-route/battery and privacy acceptance. Merge only on explicit approval.
+
+## Historical first useful product slice — Voice v0.1 (updated 2026-10-30; deferred)
+
+**Previous product focus:** [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md) and [hands-free release acceptance](../releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md). The nutrition plan retained below is historical and paused, not completed.
 
 The first personal beta must provide useful **no-touch** voice interaction while the Pixel 10 Pro screen is off, **after explicit Android assistant setup and listener opt-in**:
 

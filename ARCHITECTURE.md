@@ -1,5 +1,7 @@
 # Mosaic Architecture
 
+> **Proposed current direction (2026-12-19):** Personal Second Brain makes the phone the canonical personal-memory owner and Core an optional asynchronous reasoning worker, with evidence-linked Hebrew spoken insights and spoken feedback in P0. See [system architecture proposal](docs/architecture/SYSTEM_ARCHITECTURE.md#proposed-personal-second-brain-boundary-2026-12-19) and [roadmap](ROADMAP.md). The descriptions below retain the historical domain/Firebase architecture; they do not authorize cloud transfer or a second canonical personal-memory store.
+
 ## System overview
 
 ```text
