@@ -1,12 +1,14 @@
 # API and Event Contracts
 
+> **Personal Second Brain proposal (2026-12-19):** P0.1 uses local synthetic evaluation inputs/outputs; no cross-device event schema or API is approved here. See proposed logical entities in [system architecture](SYSTEM_ARCHITECTURE.md#proposed-personal-second-brain-boundary-2026-12-19) and test slice in [Phase 1](PHASE_1.md#proposed-p0-first-slice--proof-of-intelligence). Keep source identifiers, provenance, candidate/confirmed status, revision and evidence links explicit. When device integration is approved, extend existing versioned contracts in `mosaic-contracts`; retain idempotent processing, owner scoping, correction versus erasure semantics and deterministic validation. The Firebase and agent-tool API below is retained for historical domains, not required by P0.
+
 All cross-component business records and synchronization events use versioned typed contracts. Canonical schemas live in `mosaic-contracts` and should generate or validate Kotlin and Python models.
 
 The primary Android-to-Core transport is asynchronous synchronization through Firebase, not a required direct REST connection. Direct HTTP endpoints may still exist for local development, optional interactive access or narrowly scoped services, but Android meal recording must not depend on Core reachability.
 
-## Local Android agent tools (active product boundary)
+## Local Android agent tools (historical voice-first boundary)
 
-The current first product milestone is **not a cross-component wire event**. A local Hebrew voice turn selects a permission-scoped tool, executes it on Android, receives a typed result, and responds through local TTS. This does not require Firestore, the home Core, an event schema or a server endpoint. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
+The former voice-first milestone was **not a cross-component wire event**. A local Hebrew voice turn selects a permission-scoped tool, executes it on Android, receives a typed result, and responds through local TTS. This does not require Firestore, the home Core, an event schema or a server endpoint. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
 
 The first candidate is a read-only `notifications.read_latest_whatsapp` tool, with a versioned contract for arguments and success / permission-denied / no-accessible-message / privacy-restricted outcomes. The Android adapter owns the deterministic notification lookup and permission checks. The model cannot obtain broader device access by inventing arguments. Only content available through authorized Android notifications may be returned; there is no promise of WhatsApp conversation-history access.
 

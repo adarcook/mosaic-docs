@@ -4,14 +4,12 @@ System-wide architecture, decisions, roadmap, and operating principles for Mosai
 
 ## What is Mosaic?
 
-Mosaic is a personal, local-first intelligence ecosystem. Domain applications capture structured information, Firebase provides cloud identity and event relay, and Mosaic Core builds durable memory and cross-domain insight on the Windows 11 home computer.
-
-Firebase improves availability and multi-user readiness without replacing the local Core data store. The VPS is introduced only where inference, integrations or remote workflows provide concrete value.
+Mosaic is a personal, local-first intelligence ecosystem. The proposed Personal Second Brain direction connects meaningful moments over time into evidence-backed insights and delivers them in natural spoken Hebrew with spoken feedback. Personal memory is proposed to be canonical on the phone; the optional home Core helps reason asynchronously. See [roadmap](ROADMAP.md) and [architecture proposal](docs/architecture/SYSTEM_ARCHITECTURE.md#proposed-personal-second-brain-boundary-2026-12-19). Prior domain/Firebase designs remain documented but are not P0 prerequisites.
 
 ## Repositories
 
-- `mosaic-core` — local event ingestion, durable memory, indexing, retrieval, permissions, and cross-domain intelligence
-- `mosaic-android` — Android domain application for nutrition, Inventory, fitness, swimming, weight, and progress
+- `mosaic-core` — local processing, evidence-linked reasoning, projections and retrieval
+- `mosaic-android` — local capture, memory, voice interaction and existing domain features
 - `mosaic-server` — optional VPS inference, integrations, remote jobs, and services where needed
 - `mosaic-contracts` — versioned shared schemas and canonical examples
 - `mosaic-docs` — this repository
@@ -20,7 +18,7 @@ Firebase improves availability and multi-user readiness without replacing the lo
 
 1. Local-first for durable personal intelligence.
 2. Firebase provides identity and synchronization availability, not unlimited trust or the only durable copy.
-3. Domain apps own user workflows; Mosaic Core owns cross-domain understanding.
+3. Domain apps own user workflows; in the proposed personal-memory domain Android owns canonical memory and Core produces derived analyses.
 4. Every automated inference should preserve assumptions and confidence.
 5. Human confirmation is required before uncertain estimates become trusted records.
 6. Components communicate through explicit, versioned contracts.

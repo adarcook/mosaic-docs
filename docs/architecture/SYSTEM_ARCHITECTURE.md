@@ -1,8 +1,33 @@
 # System Architecture
 
-## 1. Purpose
+## Proposed Personal Second Brain boundary (2026-12-19)
 
-Mosaic is a local-first personal intelligence platform. **The active product is now an on-device Hebrew voice agent that performs useful tasks through permission-scoped Android tools**, starting with reading the last accessible WhatsApp notification aloud. Earlier nutrition and photo UX efforts are parked, not destroyed. See [the voice-first product decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
+This proposed decision (Docs PR #9) supersedes the release *priority* of the historical voice-first and nutrition/Firebase descriptions below once approved. Preserve their implementations, contracts, evidence and security constraints. The [roadmap](../../ROADMAP.md#p0--incremental-personal-prototype) owns ordering and acceptance; the [first slice](PHASE_1.md#proposed-p0-first-slice--proof-of-intelligence) owns evaluation.
+
+```text
+Visible, opt-in Android capture (consented setting only)
+  → VAD / owner speaker verification / bounded triggers
+  → short, encrypted temporary segment queue
+  → deferred local Hebrew ASR
+  → Memory Gate and local review
+  → Room: canonical accepted memory, revisions and feedback
+  → approved minimal local reasoning input (optional Windows Core)
+  → evidence-linked candidate insight
+  → local Hebrew TTS / cached audio
+  → private, user-initiated playback and spoken correction/feedback
+```
+
+- No permanent ambient recording. Keep idle audio transient and bounded in RAM; only authorized relevant segments may enter the encrypted temporary queue. Stop immediately on consent withdrawal, recording restrictions, unsafe context or owner Stop. Speaker verification is not other participants' consent, authentication, or an action authorization. Support capture exclusions and explicit controls before real use. Capture/ASR/analysis are separate so the large models need not be continuously loaded.
+- For this proposed personal-memory domain, Room on the phone owns canonical accepted records; Core is a replaceable asynchronous reasoning worker with user-scoped, revocable derived data and evidence, not a competing editable memory store. Corrections create revisions, explicit erasure removes affected content/caches/derived results (including audio and indexes); deleted content cannot reappear on retry. Historical domain sync ownership remains as documented until separately changed. No Firebase, external model or raw audio sync in P0 by default. Local phone-to-Core transfer, encryption, retention, deletion propagation and backup require an approved concrete design before integration. Core offline never blocks capture or review of already stored results.
+- Suggested logical entities: Source (consent, capture time, provenance), Event/Observation (reported or observed content, source span, stable ID), Connection (typed candidate link, supporting/counter evidence), Insight (claim, uncertainty, supporting IDs, optional practical next step, model/prompt version), Feedback (target ID/revision and explicit user correction). These are not approved wire schemas or separate databases. Distinguish user reports from facts and model hypotheses. Memory Gate stores only eligible candidates, excludes restricted/irrelevant input, expires TEMPORARY, and UPDATE creates a new reviewable revision. The LLM never authorizes capture or silently writes trusted facts.
+- A useful insight links multiple independent events, considers contradictory examples and coverage gaps and avoids diagnosis, certainty about emotion/intent, or causal claims not supported by evidence. No forced takeaway. Feedback is explicit; adjust bounded ranking/trigger weights before considering model training.
+- Spoken Hebrew is mandatory in P0; generated advice and explanations must be short, clear and complete, and allow spoken feedback. Do not auto-play sensitive content on speakers or a locked device. Pre-render available insights asynchronously, cache by content/recipe revision, invalidate on correction/deletion. Evaluate the existing Core BlueTTS adapter before adopting the game’s tested pronunciation/quality patterns. No game asset service dependency, new repo or parallel environment.
+
+Only the architecture proposal is updated here. Runtime components, model/backend selection, schema, thresholds, and concrete local transport remain subject to review and measured acceptance.
+
+## 1. Historical architecture and purpose
+
+Mosaic is a local-first personal intelligence platform. **The previous product focus was an on-device Hebrew voice agent that performs useful tasks through permission-scoped Android tools**, starting with reading the last accessible WhatsApp notification aloud. Earlier nutrition and photo UX efforts are parked, not destroyed. See [the voice-first product decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
 
 It is not a single large application and it is not a foundation model trained from scratch. It is a system built around:
 
@@ -408,7 +433,7 @@ Core starts or reaches a scheduled analysis window
 → the user opens the full Insight from the inbox
 ```
 
-## 7. Example first useful outcome — active product
+## 7. Historical voice-first example
 
 A user opens the Mosaic voice experience and asks in Hebrew to read the last WhatsApp message. The local agent dispatches a permission-checked read-only notification lookup, then reads its result through BlueTTS. If notification access is unavailable or the latest message content cannot be found, Mosaic says so instead of inventing a message.
 

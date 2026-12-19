@@ -8,9 +8,39 @@ This roadmap defines the order in which Mosaic will be built. Each stage has a c
 - 🟡 **Partial / verification required** — relevant implementation exists in `main` or an open PR, but the stage completion gate has not been verified and merged end to end.
 - ⬜ **Not started** — no implementation that materially advances the stage completion gate has been verified in `main`.
 
-## Product direction
+## Proposed active product direction — Personal Second Brain (2026-12-19)
 
-**Active direction:** voice-first, tool-first Mosaic on Android (2026-10-17), with **Voice v0.1 hands-free personal beta** prioritized on 2026-10-30. The earlier nutrition-first roadmap remains historical implementation context, not the current feature order. See [Voice-first product decision](docs/architecture/VOICE_FIRST_PRODUCT_DIRECTION.md) and [Voice v0.1 release gate](docs/releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md).
+Mosaic must connect significant moments over time into useful, evidence-backed insights and discuss them in natural spoken Hebrew. Capture can be passive (only with consent); transcription, analysis and speech synthesis can be deferred. The phone owns the canonical personal memory; the replaceable reasoning model and optional home Core produce derived results. Voice output **and spoken feedback are P0 requirements**, not a later polish task. See the [proposed system boundary](docs/architecture/SYSTEM_ARCHITECTURE.md#proposed-personal-second-brain-boundary-2026-12-19) and [first acceptance slice](docs/architecture/PHASE_1.md#proposed-p0-first-slice--proof-of-intelligence). This specification is for review in Docs PR #9, not an implementation or merge approval.
+
+### P0 — incremental personal prototype
+
+| Slice | Repository | Outcome / completion gate | Status |
+|---|---|---|---|
+| P0.0 | docs | Review the revised product boundary, first slice, privacy and acceptance; reconcile overlapping docs PRs; owner approves and merges. | Partial: draft #9 |
+| P0.1 | core | Synthetic Hebrew text → distinct evidence-linked events → candidate connections → 1–3 grounded, useful insights. Evaluate on held-out cases and against a plain chronological summary. | Not started |
+| P0.2 | core | Read a generated insight aloud in natural Hebrew using the existing local BlueTTS/RenikudPlus path; validate complete audio and obtain listening approval. | Not started |
+| P0.3 | core; Android integration later | Accept a spoken correction, agreement or rejection; update a candidate without converting inference into fact. Verify a rejected insight does not recur unchanged. | Not started |
+| P0.4 | android | Audit main and approved audio PRs; consent/visible Stop, bounded capture and recovery, measure actual Pixel battery before expanding capture. | Not started for this slice |
+| P0.5 | android | Evaluate VAD, owner speaker verification and a small set of opted-in Hebrew triggers; prioritize capturing relevant moments over unrestricted recording. | Not started |
+| P0.6 | android + contracts | Deferred local Hebrew ASR, durable bounded processing queue, Memory Gate (DISCARD/TEMPORARY/STORE/UPDATE), existing Room, review/correction/deletion; verify retries and restart. | Not started |
+| P0.7 | android + core | End-to-end: an authorized meaningful moment becomes a locally stored event, is analyzed asynchronously with evidence, returns as spoken Hebrew and receives spoken feedback. Phone works offline and when Core is unavailable. | Not started |
+| P0.8 | android + core | Four-week voluntary personal trial; bounded trigger adaptation and usefulness feedback; stop or simplify if no practical benefit. | Not started |
+
+P1: improve retrieval, linking and controlled optional sync/external reasoning through a privacy gateway **only after approval**. P2: further voice naturalness/latency and optional voice personalization. No cloning is required for P0. Legacy Core/Firebase, domain dashboards and voice-assistant feature expansion are preserved and deferred as priorities.
+
+**Next concrete task after P0.0 approval:** P0.1 — minimal testable intelligence on synthetic text in `mosaic-core`. It does not require Android, microphone, a GPU, cloud data, Firebase, new dependencies, a second database, or the unmerged desktop voice branch as a dependency. Existing Windows foundation is merged but the historical Stage 1 Windows acceptance remains pending; P0.1 is an independent synthetic evaluation, not completion of Stage 1. No new feature branch until its scope is approved; reuse PR #9 now. For P0.2, evaluate reuse of Core #2 rather than creating a parallel renderer; decide dependency/merge path explicitly first.
+
+### Daily development and acceptance
+
+One small slice or subtask per day. Start from current main or continue an existing approved draft; verify dependencies, avoid duplicate PRs, record the exact source, tests and limitations. Work autonomously on approved implementation and synthetic regression tests; ask only for architecture/dependency decisions, physical device/Windows testing, listening and usefulness feedback, or merge approval. Keep an unfinished owner task pending rather than queueing new tasks. Mark Complete only after the required acceptance and merge into main.
+
+Proposed device targets (not measurements; calibrate after baseline): matched 8-hour screen-off runs with at most 5 percentage points added drain; then a 16-hour daily-use trial targeting at most 5 points, stop and optimize if above 10 points; report thermal and interruptions. Report speaker false accept/reject rates separately (target at least 95% correct on a balanced consented set, no use as authorization); trigger recall ≥90%, precision ≥85%, false activations ≤2/hour in labeled sessions; Hebrew ASR WER ≤15% on a representative labeled sample; Memory Gate precision ≥90%, recall ≥80%; zero missing accepted events/duplicate effects in controlled restart/retry tests; 100% valid evidence references; target ≥70% user-rated useful insights in trial. Report sample sizes and denominators; no target is claimed achieved. Real screen-off Pixel acceptance and exact-commit CI/build/signer-compatible installation are required before Android handoff/release.
+
+Current status: proposal only; historical numbered stages retain existing status (Stage 0 last Complete). Docs #4, #6 and #8 overlap #9; reconcile their historical status changes, CI-first workflow and headset security/acceptance details before any merge. Do not merge or close them automatically.
+
+## Historical product direction
+
+**Historical direction:** voice-first, tool-first Mosaic on Android (2026-10-17), with **Voice v0.1 hands-free personal beta** prioritized on 2026-10-30. The earlier nutrition-first roadmap remains historical implementation context, not the current feature order. See [Voice-first product decision](docs/architecture/VOICE_FIRST_PRODUCT_DIRECTION.md) and [Voice v0.1 release gate](docs/releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md).
 
 ```text
 Explicit opt-in screen-off wake (release validation pending)
@@ -60,7 +90,7 @@ Status tracks completion gates, not merely the presence of code. Open PR work re
 | 14. Optional VPS services | ⬜ Not started | Added only for capabilities Android, Firebase and Core do not cover. |
 | 15. Broader personal intelligence | ⬜ Not started | Photos, documents, projects and controlled automations. |
 
-## Current focus — Voice v0.1 personal beta
+## Historical focus — Voice v0.1 personal beta
 
 > **First shippable experience:** user opts in once while unlocked, puts the phone in their pocket, says “מוזאיק” with the screen off, promptly hears a pre-rendered acknowledgement, then hears a truthful ready cue and completes a local spoken read-only WhatsApp-notification request without touching the phone.
 
@@ -579,9 +609,9 @@ Every new domain must define ownership, contracts, cloud exposure, permissions, 
 
 ---
 
-## Immediate implementation sequence
+## Historical implementation sequence — Voice agent (deferred)
 
-The **active sequence** is a voice-agent product slice, not a renumbering or completion of the original infrastructure stages:
+The former sequence was a voice-agent product slice, not a renumbering or completion of the original infrastructure stages:
 
 1. Verify the current on-device spoken-turn candidate on Pixel in repeated safe real-world requests (ASR accuracy, final word, latency, TTS, memory and cleanup).
 2. Introduce a minimal typed, permission-scoped, read-only Android notification tool.
@@ -591,7 +621,7 @@ The **active sequence** is a voice-agent product slice, not a renumbering or com
 
 **Deferred, not abandoned:** Stage 1 Windows Core verification, nutrition and photos UI, Firebase event path, meal projections, periodic Core analysis, Inbox/FCM and broader domain capabilities. Their status gates remain unchanged until actual verified implementation is merged to `main`.
 
-## First useful product milestone
+## Historical first useful product milestone — Voice agent (deferred)
 
 A user on the Pixel can explicitly start a session, ask in Hebrew to read the latest WhatsApp message, have the local agent invoke an authorized Android notification tool, and hear a spoken result — or a truthful no-access / no-message response — **without the home computer or cloud**. No reply/send/delete action is authorized by this milestone.
 

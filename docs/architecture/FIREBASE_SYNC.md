@@ -1,12 +1,14 @@
 # Firebase Synchronization Decision
 
+> **Personal Second Brain proposal (2026-12-19):** This is the retained historical relay design, not a P0 prerequisite. See [system boundary](SYSTEM_ARCHITECTURE.md#proposed-personal-second-brain-boundary-2026-12-19). For new personal memory, the phone is proposed as canonical; Core uses only approved minimal reasoning inputs. No raw audio, transcripts, speaker embeddings, insight text/audio or feedback is sent to Firebase or other remote models by default. Before any later synchronization, review encryption, ownership, retention, revocation and deletion of derived copies. The existing domain-event architecture and UID isolation rules remain intact; no implementation is authorized here.
+
 ## Status
 
 Accepted for the planned Android-to-Core synchronization architecture.
 
 Firebase implementation has not started yet. This document defines the intended boundary before synchronization code is added.
 
-**Current prioritization (2026-10-17):** Firebase is deferred. The first useful product is an Android-local Hebrew voice agent using explicit, permission-scoped tools (beginning with reading an accessible WhatsApp notification aloud). Nutrition and photos are paused as primary app modules. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md). This document retains the intended future asynchronous event/Insight design.
+**Historical prioritization (2026-10-17):** Firebase is deferred. The first useful product is an Android-local Hebrew voice agent using explicit, permission-scoped tools (beginning with reading an accessible WhatsApp notification aloud). Nutrition and photos are paused as primary app modules. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md). This document retains the intended future asynchronous event/Insight design.
 
 ## Decision
 
