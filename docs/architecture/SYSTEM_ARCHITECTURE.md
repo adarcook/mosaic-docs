@@ -1,5 +1,12 @@
 # System Architecture
 
+## Current architectural authority — Personal Second Brain (2026-12-20)
+
+**Supersedes the voice-agent-first product framing in the historical sections below.** Android is the primary durable source of truth for personal memories; local capture, memory gate, corrections and retrieval must work without Windows Core or cloud connectivity. The prior description of Windows Core as the primary personal-history store applies only to its optional synchronized analysis/projection role, not authoritative phone memory. Existing Android tools, ASR, BlueTTS and Core remain reusable.
+
+Initial opt-in pipeline: user-initiated Hebrew capture → local/asynchronous ASR → memory gate (`DISCARD/TEMPORARY/STORE/UPDATE`) → Android durable memory with provenance, revisions and user feedback → evidence-grounded retrieval → Hebrew spoken response. Automatic triggers come later and require explicit consent, battery/privacy safeguards and physical device verification. LLMs are replaceable inference engines; model guesses are never trusted facts without confirmation. Cross-device synchronization and Core enrichment are optional later boundaries, not prerequisites. See [ROADMAP](../../ROADMAP.md).
+
+
 ## 1. Purpose
 
 Mosaic is a local-first personal intelligence platform. **The active product is now an on-device Hebrew voice agent that performs useful tasks through permission-scoped Android tools**, starting with reading the last accessible WhatsApp notification aloud. Earlier nutrition and photo UX efforts are parked, not destroyed. See [the voice-first product decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
