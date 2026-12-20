@@ -1,5 +1,23 @@
 # Mosaic Implementation Roadmap
 
+## Active product direction — Personal Second Brain (2026-12-20)
+
+**This section supersedes the October 2026 voice-first/WhatsApp-first product priority and release order below.** The older milestones and status table are retained as historical engineering evidence, not the current implementation queue. Do not mark any stage Complete without verified work merged to `main`.
+
+Mosaic is a **local-first, privacy-preserving personal memory and insight system**, with **Android as the durable primary memory source of truth**. Voice interaction in Hebrew is a required user experience, not the organizing product goal. Existing ASR, BlueTTS, Android, contracts and Windows Core work must be reused where applicable; do not discard working code.
+
+### New milestone order (planned, not yet implemented or verified)
+
+1. **P0 — First opt-in Pixel memory loop:** user-initiated Hebrew speech → existing local ASR → explicit memory gate (`DISCARD`, `TEMPORARY`, `STORE`, `UPDATE`) → durable local Android memory → retrieve and answer in spoken Hebrew using existing TTS. Store source/provenance, timestamps and confidence; avoid treating model inference as confirmed fact. Test persistence after restart, correct updates, no unwanted retention and offline operation.
+2. **P0 — Adaptive low-friction capture:** add carefully scoped, consented local triggers and asynchronous transcription only after the first manual loop works; bounded background execution, user controls, privacy and battery testing on Pixel are acceptance gates. Never imply unrestricted ambient listening.
+3. **P1 — Connected memory and insight:** semantic retrieval, evidence-linked cross-memory patterns, feedback/correction and optional replaceable external LLM behind a privacy gateway. Do not transmit raw private content by default.
+4. **P2 — Natural voice experience:** improve hands-free interaction, Hebrew speech output and response quality on top of the proven memory loop. Hebrew voice output remains required even for the initial P0 demo.
+
+### Next concrete engineering slice
+
+Inspect `mosaic-android/main` and open PRs before changes; identify reusable ASR/TTS and existing local persistence. Implement the smallest maintainable, reversible Android-only memory-gate and storage slice with tests, then validate the end-to-end experience on Pixel. Do not create parallel repositories, labs or infrastructure. No code is claimed implemented by this roadmap update. Existing experimental branches/PRs are not automatically merged or deleted. Code changes require validation and deliberate integration into `main`.
+
+
 This roadmap defines the order in which Mosaic will be built. Each stage has a concrete outcome and a completion gate.
 
 ## Status legend
