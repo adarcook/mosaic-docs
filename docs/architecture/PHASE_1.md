@@ -1,5 +1,10 @@
 # Phase 1 Plan
 
+## Active Phase 1 override — Personal Second Brain (2026-12-20)
+
+The voice v0.1/WhatsApp-first plan below is historical and **no longer the active first slice**. The new first demonstrable product is an opt-in, Android-local memory loop on Pixel: Hebrew speech → reuse local ASR → classify `DISCARD/TEMPORARY/STORE/UPDATE` → persist selected memories locally with source and correction history → retrieve and speak a Hebrew answer. Explicit user-initiated recording comes before adaptive background triggers. Test offline behavior, restart persistence, privacy/consent, non-retention, revisions and Hebrew audio on the actual device. Reuse current working components and inspect `main`/open PRs before code changes. No implementation or release gate is declared complete by this planning change. See [ROADMAP](../../ROADMAP.md).
+
+
 ## Active first useful product slice — Voice v0.1 (updated 2026-10-30)
 
 **Superseding product focus:** [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md) and [hands-free release acceptance](../releases/VOICE_V1_HANDSFREE_ACCEPTANCE.md). The nutrition plan retained below is historical and paused, not completed.
