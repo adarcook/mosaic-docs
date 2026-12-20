@@ -1,5 +1,10 @@
 # API and Event Contracts
 
+## Personal memory contract direction — 2026-12-20
+
+The active first slice is Android-local memory, not a cloud event API or WhatsApp tool. Its proposed memory-gate decisions are `DISCARD`, `TEMPORARY`, `STORE`, `UPDATE`; persisted records must retain stable IDs, source/provenance, timestamps, revisions and user corrections, with inferred vs confirmed data distinguishable. These are **design requirements, not yet implemented canonical schemas**. Before introducing cross-component memory events, inspect `mosaic-contracts/main`, version schemas and review compatibility; do not invent a second parallel contract source. Existing meal/event contracts remain intact. See [ROADMAP](../../ROADMAP.md).
+
+
 All cross-component business records and synchronization events use versioned typed contracts. Canonical schemas live in `mosaic-contracts` and should generate or validate Kotlin and Python models.
 
 The primary Android-to-Core transport is asynchronous synchronization through Firebase, not a required direct REST connection. Direct HTTP endpoints may still exist for local development, optional interactive access or narrowly scoped services, but Android meal recording must not depend on Core reachability.
