@@ -1,5 +1,10 @@
 # Passive Intelligence and Notifications
 
+## Active priority override — 2026-12-20
+
+Mosaic is now a **Personal Second Brain**, not primarily a notification-reading voice agent. Android holds authoritative local personal memory and can transcribe user-initiated Hebrew speech asynchronously, filter it through a `DISCARD/TEMPORARY/STORE/UPDATE` gate, preserve evidence and corrections, and retrieve memories for spoken Hebrew answers. Adaptive, consented background triggers are a subsequent milestone, not an already working capability. Windows Core remains optional asynchronous enrichment and must not be required for capture, storage or retrieval. The older voice-first sections below are historical. See [ROADMAP](../../ROADMAP.md).
+
+
 ## Status
 
 Accepted as the architectural interaction model for **deferred Mosaic Core**. The **current user-facing priority** is the on-device Android voice agent and its tools. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
