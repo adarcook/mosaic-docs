@@ -1,5 +1,10 @@
 # Firebase Synchronization Decision
 
+## Priority clarification — 2026-12-20
+
+Personal Second Brain is now the active direction. **The Android phone is the primary source of truth for personal memory**, and the initial memory loop must work locally without Firebase, Windows Core or network connectivity. Firebase relay and asynchronous Core enrichment remain optional/deferred; they must not silently become a second authoritative memory store. Future sync must preserve user ownership, provenance, revisions, idempotency and privacy, with explicit consent and separate implementation review. Older voice-first prioritization below is historical. See [ROADMAP](../../ROADMAP.md).
+
+
 ## Status
 
 Accepted for the planned Android-to-Core synchronization architecture.
