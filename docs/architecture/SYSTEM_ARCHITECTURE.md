@@ -1,5 +1,13 @@
 # System Architecture
 
+## Active prototype gate and engineering constraints (2026-12-23)
+
+The first implementation task is an offline, manually activated Pixel 10 Pro spoken-memory loop: existing Hebrew ASR → local Gemma and memory gate → durable Android memory and evidence-backed retrieval → existing BlueTTS. Inspect main and existing branches before selecting reusable components. Do not introduce another lab, runtime or parallel implementation. First isolate and diagnose engine startup; distinguish one-time model preparation from per-turn loading. Establish a reliable sequential baseline before parallelism or latency optimization. Automatic capture, Windows Core and cloud are not prerequisites for this gate.
+
+**Voice is the user interface.** The graphical surface is a diagnostic console only, with at most two operational controls (start/stop and report export as appropriate). No chat screens, decorative animation, dashboards for end users or visual redesign. Preserve working code; reuse existing diagnostics. Report engine readiness, correlated stage timings, errors and timeouts, cold/warm startup, memory usage and peak, CPU usage, thermal status and battery impact in idle and active sessions. GPU/TPU utilization and per-engine energy are reported only when supported by reliable measurement; unavailable metrics must be labeled, never estimated as measured. A simple resource visualization is permitted only when it improves diagnosis. Export a bounded, redacted report without conversation content, credentials or personal data by default.
+
+Acceptance: build and relevant automated tests pass on the exact candidate SHA; physical Pixel tests demonstrate repeated successful Hebrew spoken turns, persistent memory across restart, retrieval of a previously stored fact with provenance, and actionable diagnostics on failure. Record measured cold/warm timings and resource observations; do not claim device acceptance without evidence. Optimize only after the baseline works. Stop for physical access, required permissions or material architecture decisions; otherwise resolve routine implementation failures autonomously with bounded retries. No unrelated UI work.
+
 ## Proposed Personal Second Brain boundary (2026-12-19)
 
 This proposed decision (Docs PR #9) supersedes the release *priority* of the historical voice-first and nutrition/Firebase descriptions below once approved. Preserve their implementations, contracts, evidence and security constraints. The [roadmap](../../ROADMAP.md#p0--incremental-personal-prototype) owns ordering and acceptance; the [first slice](PHASE_1.md#proposed-p0-first-slice--proof-of-intelligence) owns evaluation.
