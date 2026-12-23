@@ -1,0 +1,5 @@
+# Mosaic agent instructions
+
+Read ROADMAP.md first, then relevant files in docs/architecture/ (SYSTEM_ARCHITECTURE.md, PHASE_1.md, SECURITY.md, API_AND_EVENTS.md, FIREBASE_SYNC.md, PASSIVE_INTELLIGENCE.md). ROADMAP.md defines current ordering; historical sections are not active priorities. Report conflicts rather than silently implementing them. For other Mosaic repositories, read these canonical docs from mosaic-docs; do not duplicate them.
+
+Inspect current main, open and recently merged PRs, local changes and dependencies before editing. Reuse existing implementations. Keep one source of truth, small reversible changes, readable maintainable code and focused tests. No new labs, repositories, dependencies or architecture changes without justified need and owner approval. Never commit credentials or personal recordings. Verify actual results and distinguish build, CI and physical-device acceptance. Continue an appropriate existing branch/PR or open a focused draft PR. Never merge without explicit approval; only merged and verified stages are Complete. Report blockers and request physical device participation only when needed.
