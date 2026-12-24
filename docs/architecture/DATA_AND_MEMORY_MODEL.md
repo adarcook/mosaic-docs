@@ -1,6 +1,6 @@
 # Data and Memory Model
 
-## Pixel P0 (design requirements; not implemented schema)
+## Pixel P0 — next milestone (design requirements; verify against existing implementation)
 One authoritative local fact store in the installed voice host. Keep schema small and typed:
 - Stable fact ID; subject, attribute, normalized value and applicable time; current status.
 - Created and updated timestamps; source/provenance identifier, input kind, confirmation/uncertainty state; revision relationship to the prior value.
