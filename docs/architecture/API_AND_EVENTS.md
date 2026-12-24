@@ -7,17 +7,17 @@ The active first slice is Android-local memory, not a cloud event API or WhatsAp
 
 All cross-component business records and synchronization events use versioned typed contracts. Canonical schemas live in `mosaic-contracts` and should generate or validate Kotlin and Python models.
 
-The primary Android-to-Core transport is asynchronous synchronization through Firebase, not a required direct REST connection. Direct HTTP endpoints may still exist for local development, optional interactive access or narrowly scoped services, but Android meal recording must not depend on Core reachability.
+For deferred domain synchronization, the proposed Android-to-Core transport is asynchronous synchronization through Firebase, not a required direct REST connection. Direct HTTP endpoints may still exist for local development, optional interactive access or narrowly scoped services, but Android meal recording must not depend on Core reachability.
 
-## Local Android agent tools (active product boundary)
+## Deferred local Android agent tools (historical voice-first boundary)
 
-The current first product milestone is **not a cross-component wire event**. A local Hebrew voice turn selects a permission-scoped tool, executes it on Android, receives a typed result, and responds through local TTS. This does not require Firestore, the home Core, an event schema or a server endpoint. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
+The first P0 product milestone is local memory, not a wire event or tool route. In earlier voice-first work, a local Hebrew voice turn selects a permission-scoped tool, executes it on Android, receives a typed result, and responds through local TTS. This does not require Firestore, the home Core, an event schema or a server endpoint. See [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md).
 
-The first candidate is a read-only `notifications.read_latest_whatsapp` tool, with a versioned contract for arguments and success / permission-denied / no-accessible-message / privacy-restricted outcomes. The Android adapter owns the deterministic notification lookup and permission checks. The model cannot obtain broader device access by inventing arguments. Only content available through authorized Android notifications may be returned; there is no promise of WhatsApp conversation-history access.
+The earlier candidate was a read-only `notifications.read_latest_whatsapp` tool, with a versioned contract for arguments and success / permission-denied / no-accessible-message / privacy-restricted outcomes. The Android adapter owns the deterministic notification lookup and permission checks. The model cannot obtain broader device access by inventing arguments. Only content available through authorized Android notifications may be returned; there is no promise of WhatsApp conversation-history access.
 
 Future nutrition and photo capabilities may be exported as tools without requiring dedicated dashboard/navigation flows. Any confirmed domain mutations that eventually synchronize across devices must continue to follow `mosaic-contracts` IDs, revisions, ownership and immutable events. No new wire schema is approved by this documentation-only pivot.
 
-## Optional and local REST endpoints
+## Deferred optional and local REST endpoints
 
 Potential local or service endpoints include:
 
@@ -34,7 +34,7 @@ GET    /v1/sources
 GET    /v1/health
 ```
 
-These endpoints are not the required Phase 1 mobile synchronization path. The accepted mobile path is Room/outbox → Firestore → Core consumer.
+These endpoints are not the required Phase 1 mobile synchronization path. The deferred domain path is Room/outbox → Firestore → Core consumer.
 
 ## Sync requirements
 

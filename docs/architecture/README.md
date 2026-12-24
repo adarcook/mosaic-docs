@@ -1,26 +1,15 @@
 # Mosaic Architecture
 
-Architecture documentation for the Mosaic personal intelligence platform.
+The active product is the Pixel-local, Hebrew-speaking Personal Second Brain.
 
-## Core idea
+## Active
+- [Architecture overview](../../ARCHITECTURE.md)
+- [System architecture](SYSTEM_ARCHITECTURE.md)
+- [Data and memory model](DATA_AND_MEMORY_MODEL.md)
+- [Security and permissions](SECURITY.md)
+- [API and event contracts](API_AND_EVENTS.md)
+- [Roadmap](../../ROADMAP.md)
+- [Current task](../../engineering/CURRENT_TASK.md)
 
-Mosaic is a local-first personal intelligence layer that runs primarily on the user's home computer. It indexes and connects information from multiple life domains, maintains a unified memory and data model, and produces cited, permission-aware insights.
-
-Domain applications remain operational clients. They own their local workflows and synchronize selected immutable events through Firebase Authentication and Cloud Firestore. Mosaic Core validates and stores accepted events locally, then builds projections, provenance and cross-domain intelligence.
-
-Mosaic Core is primarily asynchronous rather than an always-available conversational server. Android provides immediate local calculations and dashboards; Core periodically publishes evidence-backed insights through Firestore, while Firebase Cloud Messaging signals that a new durable Insight is available.
-
-Mosaic Inventory is a domain module inside `mosaic-android`. It owns household products, ingredients, stock quantities, purchases, expiry dates and stock adjustments. Meal records may reference Inventory items, but Inventory remains the owner of stock deduction decisions.
-
-## Documents
-
-- [System Architecture](SYSTEM_ARCHITECTURE.md)
-- [Firebase Synchronization Decision](FIREBASE_SYNC.md)
-- [Passive Intelligence and Notifications](PASSIVE_INTELLIGENCE.md)
-- [Repository Structure](REPOSITORY_STRUCTURE.md)
-- [Data and Memory Model](DATA_AND_MEMORY_MODEL.md)
-- [Deployment Topology](DEPLOYMENT.md)
-- [API and Event Contracts](API_AND_EVENTS.md)
-- [Security and Permissions](SECURITY.md)
-- [Phase 1 Plan](PHASE_1.md)
-- [Architecture decisions](adrs/)
+## Reference only for deferred capabilities
+The following describe existing work or earlier proposals, not the P0 implementation queue: [Firebase](FIREBASE_SYNC.md), [passive/Core intelligence](PASSIVE_INTELLIGENCE.md), [deployment](DEPLOYMENT.md), [repository structure](REPOSITORY_STRUCTURE.md), [earlier Phase 1](PHASE_1.md), [voice-first decision](VOICE_FIRST_PRODUCT_DIRECTION.md), and [ADRs](adrs/). Use main's current architecture and roadmap if these disagree. Preserve prior evidence and implementation details.
