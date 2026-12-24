@@ -8,7 +8,7 @@ Mosaic is a private, local-first second brain on Pixel. It remembers useful fact
 - [Current task](engineering/CURRENT_TASK.md) — the **one live agent handoff**, including acceptance and progress. Read it before each implementation run.
 - [Architecture index](docs/architecture/README.md) — supporting design and historical references.
 
-The working baseline is each repository's `main`. Old branches, PRs and experiments are reference material, not instructions or evidence of merged implementation.
+The implementation baseline is each repository's `main`. The owner may explicitly designate the current documentation review branch as the task handoff until it is integrated; that does not authorize a merge or make review-branch code authoritative. Otherwise old branches, PRs and experiments are reference material. The first milestone is the offline Hebrew voice foundation; memory and insights follow.
 
 ## Repositories
 - `mosaic-android`: Pixel application, local capture, Hebrew ASR, durable personal memory, local inference and Hebrew speech output.
