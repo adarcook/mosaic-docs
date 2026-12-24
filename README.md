@@ -1,38 +1,20 @@
-# Mosaic Documentation
+# Mosaic — Personal Second Brain
 
-System-wide architecture, decisions, roadmap, and operating principles for Mosaic.
+Mosaic is a private, local-first second brain on Pixel. It remembers useful facts over time, connects evidence across moments, and speaks useful insights in Hebrew.
 
-## What is Mosaic?
+## Start here
+- [Architecture](ARCHITECTURE.md) — product and ownership boundaries.
+- [Roadmap](ROADMAP.md) — ordered milestones, not a parallel task queue.
+- [Current task](engineering/CURRENT_TASK.md) — the **one live agent handoff**, including acceptance and progress. Read it before each implementation run.
+- [Architecture index](docs/architecture/README.md) — supporting design and historical references.
 
-Mosaic is a personal, local-first intelligence ecosystem. Domain applications capture structured information, Firebase provides cloud identity and event relay, and Mosaic Core builds durable memory and cross-domain insight on the Windows 11 home computer.
-
-Firebase improves availability and multi-user readiness without replacing the local Core data store. The VPS is introduced only where inference, integrations or remote workflows provide concrete value.
+The implementation baseline is each repository's `main`. The owner may explicitly designate the current documentation review branch as the task handoff until it is integrated; that does not authorize a merge or make review-branch code authoritative. Otherwise old branches, PRs and experiments are reference material. The first milestone is the offline Hebrew voice foundation; memory and insights follow.
 
 ## Repositories
+- `mosaic-android`: Pixel application, local capture, Hebrew ASR, durable personal memory, local inference and Hebrew speech output.
+- `mosaic-docs`: canonical technical direction and current work.
+- `mosaic-contracts`: versioned shared schemas; no new cross-component schema is required for the first local slice.
+- `mosaic-core`: existing optional Windows processing and analysis foundation, not authoritative Pixel memory.
+- `mosaic-server`: optional future services; not required for P0.
 
-- `mosaic-core` — local event ingestion, durable memory, indexing, retrieval, permissions, and cross-domain intelligence
-- `mosaic-android` — Android domain application for nutrition, Inventory, fitness, swimming, weight, and progress
-- `mosaic-server` — optional VPS inference, integrations, remote jobs, and services where needed
-- `mosaic-contracts` — versioned shared schemas and canonical examples
-- `mosaic-docs` — this repository
-
-## Core principles
-
-1. Local-first for durable personal intelligence.
-2. Firebase provides identity and synchronization availability, not unlimited trust or the only durable copy.
-3. Domain apps own user workflows; Mosaic Core owns cross-domain understanding.
-4. Every automated inference should preserve assumptions and confidence.
-5. Human confirmation is required before uncertain estimates become trusted records.
-6. Components communicate through explicit, versioned contracts.
-7. Every synchronized record preserves user ownership and provenance.
-8. Infrastructure is added only when required by the current vertical slice.
-
-## Documents
-
-- [`ROADMAP.md`](ROADMAP.md) — staged implementation plan, current focus, completion gates, and repository ownership
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — current system overview and source-of-truth boundaries
-- [`docs/architecture/README.md`](docs/architecture/README.md) — architecture document index
-- [`docs/architecture/FIREBASE_SYNC.md`](docs/architecture/FIREBASE_SYNC.md) — Firebase identity and event-relay decision
-- [`docs/architecture/PHASE_1.md`](docs/architecture/PHASE_1.md) — detailed first vertical slice
-- [`docs/architecture/SYSTEM_ARCHITECTURE.md`](docs/architecture/SYSTEM_ARCHITECTURE.md) — system responsibilities and data flow
-- [`docs/architecture/REPOSITORY_STRUCTURE.md`](docs/architecture/REPOSITORY_STRUCTURE.md) — multi-repository boundaries
+Earlier domain features, Windows/Firebase designs and voice/tool experiments remain available as implementation references. The [previous documentation baseline](https://github.com/adarcook/mosaic-docs/blob/49c712537ff898d66b0aa3d7910a9a231e4a44a5/README.md) is preserved in Git history. Do not remove working code or user data merely because a feature is deferred.

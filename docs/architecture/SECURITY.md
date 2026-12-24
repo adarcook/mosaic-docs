@@ -2,8 +2,10 @@
 
 ## Personal memory privacy baseline — 2026-12-20
 
-For the active Personal Second Brain milestone, Android is the authoritative private memory store. Capture is user-initiated and opt-in initially; automatic background triggers require a later explicit consent and device-policy review. Transcription and memory gating default to local processing; do not upload raw audio, transcripts or personal memories by default. Memory actions are explicit: `DISCARD` retains nothing, `TEMPORARY` has a defined expiration, `STORE` creates an attributable record, and `UPDATE` retains revision/provenance history. Model-generated interpretations are unverified until confirmed. Provide correction/deletion controls and avoid logging sensitive content. Any future external LLM requires a separate privacy gateway and destination permission. Existing permissions and cross-user isolation remain mandatory.
+For the Personal Second Brain memory milestone after the voice MVP, Android is the authoritative private memory store. Capture is user-initiated and opt-in initially; automatic background triggers require a later explicit consent and device-policy review. Transcription and memory gating default to local processing; do not upload raw audio, transcripts or personal memories by default. Memory actions are explicit: `DISCARD` retains nothing, `TEMPORARY` has a defined expiration, `STORE` creates an attributable record, and `UPDATE` retains revision/provenance history. Model-generated interpretations are unverified until confirmed. Provide correction/deletion controls and avoid logging sensitive content. Any future external LLM requires a separate privacy gateway and destination permission. Existing permissions and cross-user isolation remain mandatory.
 
+
+The later P0 memory prototype must not retain raw PCM or full transcripts on its memory path, including logs/preferences. Existing diagnostic behavior is not proof of this requirement. Use redacted synthetic test evidence; do not claim privacy beyond the checked path. The older tool, domain and remote-service controls below remain binding when those deferred capabilities are used, not prerequisites for P0.
 
 ## Trust boundaries
 
